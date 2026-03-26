@@ -1,0 +1,276 @@
+data Food;
+input @1 Restaurant $12.
+@14 NumEmployee
+@17 Location $10.;
+datalines;
+Burger King 5 Toronto
+;
+run;
+proc print data=Food;
+title "Food Dataset";
+run;
+proc import datafile="C:\data\food.csv"
+out=food
+dbms=csv
+replace;
+getnames=yes;
+run;
+
+Creating and importing datasets
+  -------------------------------------------------------------------------------------------------
+  data students;
+input ID Name $ Age Marks;
+datalines;
+1 Anu 20 78
+2 Rahul 21 85
+3 Meera 19 65
+4 Arun 22 90
+5 Neha 20 72
+6 Riya 21 88
+;
+run;
+proc print data=students;
+title "Student Dataset";
+run;
+data high_marks;
+set students;
+if Marks > 80;
+run;
+proc print data=high_marks;
+title "Students with Marks Greater than 80";
+run;
+
+Implementation of filtering techniques
+  --------------------------------------------------------------------------------------------------------------------------
+  DATA students;
+INPUT Name $ Marks1 Marks2;
+Total = Marks1 + Marks2;
+Average = Total / 2;
+DATALINES;
+Asha 80 90
+Rahul 70 85
+Meena 60 75
+Arun 88 92
+;
+RUN;
+PROC PRINT DATA=students;
+RUN;
+
+Creation variables using datastep
+  --------------------------------------------------
+  PROC IMPORT DATAFILE="C:\SAS\students.xlsx"
+OUT=studentdata
+DBMS=XLSX
+REPLACE;
+SHEET="Sheet1";
+GETNAMES=YES;
+RUN;
+PROC PRINT DATA=studentdata;
+RUN;
+
+Importing Excel files into SAS
+  ---------------------------------------------------
+  DATA employees;
+INPUT ID Name $ Salary;
+DATALINES;
+3 Arun 30000
+1 Meena 45000
+4 Rahul 25000
+2 Asha 50000
+;
+RUN;
+PROC SORT DATA=employees;
+BY Salary;
+RUN;
+PROC PRINT DATA=employees;
+RUN;
+
+Sorting datasets
+  --------------------------------------------------------
+  DATA survey;
+INPUT Gender $ Department $;
+DATALINES;
+M HR
+F IT
+M IT
+F HR
+F Finance
+M IT
+;
+RUN;
+PROC FREQ DATA=survey;
+TABLES Gender Department;
+RUN;
+
+Frequency table generation
+  ------------------------------------------------------
+  DATA sales;
+INPUT Product $ Amount;
+DATALINES;
+Pen 100
+Book 200
+Pencil 50
+Notebook 150
+;
+RUN;
+PROC EXPORT DATA=sales
+OUTFILE="C:\SAS\sales.xlsx"
+DBMS=XLSX
+REPLACE;
+RUN;
+PROC EXPORT DATA=sales
+OUTFILE="C:\SAS\sales.csv"
+DBMS=CSV
+REPLACE;
+RUN;
+
+Expoting sas datasets to excel and csv
+  ------------------------------------------------------------
+  DATA marks;
+INPUT Math Science;
+DATALINES;
+80 85
+70 75
+90 95
+60 65
+85 88
+;
+RUN;
+PROC CORR DATA=marks;
+VAR Math Science;
+RUN;
+
+Implementation of correlation analysis
+  -----------------------------------------------------------
+  DATA scores;
+INPUT Name $ Test1 Test2 Test3;
+DATALINES;
+Asha 80 85 90
+Rahul 70 75 80
+Meena 60 65 70
+;
+RUN;
+PROC TRANSPOSE DATA=scores OUT=transposed;
+VAR Test1 Test2 Test3;
+RUN;
+PROC PRINT DATA=transposed;
+RUN;
+
+Reshaping data using proc transpose
+  -----------------------------------------------------------------
+  DATA employee;
+INPUT ID Gender $ Salary;
+LABEL ID="Employee ID"
+Salary="Monthly Salary";
+FORMAT Salary DOLLAR8.;
+DATALINES;
+1 M 30000
+2 F 40000
+3 M 35000
+;
+RUN;
+PROC PRINT DATA=employee;
+RUN;
+
+Implementation of formats and labels
+  ---------------------------------------------------------------
+  DATA height_weight;
+INPUT Height Weight;
+DATALINES;
+150 50
+160 55
+170 65
+180 75
+165 60
+;
+RUN;
+PROC SGPLOT DATA=height_weight;
+SCATTER X=Height Y=Weight;
+RUN;
+
+Creation of scatter plots
+  ---------------------------------------------------
+  DATA marks;
+INPUT Score;
+DATALINES;
+55
+60
+65
+70
+75
+80
+85
+90
+;
+RUN;
+PROC SGPLOT DATA=marks;
+HISTOGRAM Score;
+RUN;
+
+Creation of histogram for dataset
+  ------------------------------------------------------------
+  DATA sales;
+INPUT Sales;
+DATALINES;
+200
+300
+400
+250
+350
+;
+RUN;
+PROC MEANS DATA=sales;
+VAR Sales;
+RUN;
+
+Summary statistics performance
+  --------------------------------------------------------------------
+  DATA loan;
+INPUT Age Income Loan_Status $;
+DATALINES;
+25 30000 Yes
+40 50000 No
+35 40000 Yes
+50 60000 No
+30 35000 Yes
+;
+RUN;
+PROC HPSPLIT DATA=loan;
+CLASS Loan_Status;
+MODEL Loan_Status = Age Income;
+RUN;
+
+Creation of decision trees
+  ----------------------------------------------------------------------------------------------
+  DATA students;
+INPUT Math Science English;
+DATALINES;
+80 85 78
+70 75 72
+90 95 88
+60 65 68
+;
+RUN;
+PROC MEANS DATA=students MEAN;
+VAR Math Science English;
+RUN;
+
+Mean calculation for multiple variables
+  -------------------------------------------------------------------------------------
+  DATA sales;
+INPUT Region $ Amount;
+DATALINES;
+North 200
+South 300
+North 250
+South 350
+East 400
+;
+RUN;
+PROC MEANS DATA=sales MEAN;
+CLASS Region;
+VAR Amount;
+RUN;
+
+Mean calculation for overall data and group variables
+  ---------------------------
